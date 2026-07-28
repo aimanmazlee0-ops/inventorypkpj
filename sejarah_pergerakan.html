@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sejarah Pergerakan - PKPJ</title>
+
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --gold-pale:#EAD9A0;
+  --gold-mid:#D9A83E;
+  --gold-deep:#A8791E;
+  --ink:#12253F;
+
+  --bg:#0A1626;
+  --bg-elev:#0F2138;
+  --bg-elev-2:#152B47;
+  --panel:#0D1E33;
+  --panel-border:#1F3A5C;
+  --text:#EAF2FB;
+  --text-dim:#9FB8D4;
+  --text-faint:#5E7C9E;
+  --ok:#4CC38A; --ok-bg:rgba(76,195,138,.16);
+  --err:#F0776A; --err-bg:rgba(240,119,106,.16);
+  --info:#5B9BE0; --info-bg:rgba(91,155,224,.18);
+  --shadow-soft:8px 8px 18px rgba(0,0,0,.45), -6px -6px 14px rgba(255,255,255,.025);
+  color-scheme: dark;
+}
+[data-theme="light"]{
+  --bg:#F5F9FF;
+  --bg-elev:#FFFFFF;
+  --bg-elev-2:#EBF3FC;
+  --panel:#FFFFFF;
+  --panel-border:#D7E6F5;
+  --text:#0F2540;
+  --text-dim:#4B6785;
+  --text-faint:#8AA3BE;
+  --ok:#1F8F5D; --ok-bg:#E3F6EC;
+  --err:#C0392B; --err-bg:#FBEAE8;
+  --info:#1D5DBF; --info-bg:#E6F0FC;
+  --shadow-soft:8px 8px 18px rgba(163,177,198,.45), -8px -8px 18px rgba(255,255,255,.9);
+  color-scheme: light;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:
+    radial-gradient(900px 420px at 88% -8%, rgba(240,186,61,.06), transparent 60%),
+    radial-gradient(760px 480px at 6% 102%, rgba(29,93,191,.22), transparent 62%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+}
+h1,h2,h3{font-family:'Manrope',serif;letter-spacing:.2px;margin:0;}
+p{color:var(--text-dim);}
+::selection{background:var(--gold-deep);color:#0A1626;}
+
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:236px;flex-shrink:0;padding:26px 18px;
+  background:linear-gradient(175deg,var(--bg-elev) 0%, var(--bg) 120%);
+  border-right:1px solid var(--panel-border);
+  position:fixed;top:0;bottom:0;left:0;overflow-y:auto;
+  display:flex;flex-direction:column;gap:26px;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-logo{
+  width:44px;height:44px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(140deg,var(--gold-pale),var(--gold-mid) 60%,var(--gold-deep));
+  color:#12253F;font-weight:800;font-family:'Manrope',serif;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 14px -6px rgba(196,144,26,.4);
+}
+.brand h2{font-size:16px;font-weight:600;color:var(--text);margin:0;font-family:'Manrope',serif;}
+.brand p{margin:3px 0 0;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-faint);}
+
+.menu{display:flex;flex-direction:column;gap:5px;}
+.menu a{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  color:var(--text-dim);font-size:13px;font-weight:600;
+  padding:11px 13px;border-radius:13px;border:1px solid transparent;transition:.2s;
+}
+.menu a .dot{width:6px;height:6px;border-radius:50%;background:var(--text-faint);flex-shrink:0;}
+.menu a:hover{background:var(--panel);border-color:var(--panel-border);color:var(--text);}
+.menu a.active{background:var(--gold-mid);color:#12253F;box-shadow:var(--shadow-soft);}
+.menu a.active .dot{background:#12253F;}
+
+.sidebar-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--panel-border);}
+.theme-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--panel);border:1px solid var(--panel-border);color:var(--text);
+  padding:10px 12px;border-radius:13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.theme-toggle .knob{width:34px;height:18px;border-radius:999px;background:var(--panel-border);position:relative;transition:.25s;}
+.theme-toggle .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--gold-mid);transition:.25s;}
+[data-theme="light"] .theme-toggle .knob::after{left:18px;background:var(--gold-deep);}
+
+.main{margin-left:236px;width:calc(100% - 236px);padding:30px 34px 60px;max-width:1220px;}
+
+.hero{
+  background:var(--bg-elev);
+  border:1px solid var(--panel-border);
+  color:var(--text);border-radius:22px;padding:26px 28px;margin-bottom:22px;
+  box-shadow:var(--shadow-soft);
+}
+.hero h1{margin:0;font-size:27px;font-weight:600;}
+.hero p{margin:8px 0 0;color:var(--text-dim);}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+button{border:none;cursor:pointer;font-weight:700;border-radius:13px;padding:11px 17px;font-size:12.8px;transition:.2s;letter-spacing:.2px;font-family:inherit;}
+button:hover{transform:translateY(-1px);}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-primary{background:var(--gold-mid);color:#12253F;box-shadow:0 6px 14px -6px rgba(196,144,26,.4);}
+.btn-blue{background:var(--info);color:#0d1930;}
+.btn-green{background:var(--ok);color:#0e1a13;}
+.btn-red{background:var(--err);color:#2b0e07;}
+.btn-gray{background:var(--bg-elev-2);color:var(--text-dim);border:1px solid var(--panel-border);}
+.btn-small{padding:7px 11px;font-size:11px;border-radius:9px;}
+
+.card{
+  background:var(--bg-elev);
+  border:1px solid var(--panel-border);border-radius:22px;
+  padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow-soft);
+}
+.card h2{margin:0 0 4px;font-size:17px;font-weight:600;color:var(--text);}
+.card .card-sub{margin:0 0 18px;font-size:12px;color:var(--text-dim);}
+
+label{display:block;font-size:11px;font-weight:700;margin-bottom:6px;color:var(--text-dim);letter-spacing:.2px;}
+input,select{
+  width:100%;padding:10px 12px;border:1px solid var(--panel-border);border-radius:12px;font-size:13.4px;outline:none;
+  background:var(--bg-elev-2);font-family:inherit;color:var(--text);transition:.2s;
+}
+input:focus,select:focus{border-color:var(--gold-mid);box-shadow:0 0 0 3px rgba(240,186,61,.18);}
+.search{width:100%;}
+
+.status,.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.3px;}
+.badge-draf{background:var(--info-bg);color:var(--info);}
+.badge-kemaskini{background:rgba(240,186,61,.18);color:var(--gold-mid);}
+.badge-selesai{background:var(--ok-bg);color:var(--ok);}
+.badge-source{background:var(--bg-elev-2);color:var(--gold-mid);border:1px solid var(--panel-border);}
+
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.summary-card{
+  background:var(--bg-elev);
+  border:1px solid var(--panel-border);border-radius:20px;padding:18px 18px 16px;
+  box-shadow:var(--shadow-soft);
+}
+.summary-card .label{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--text-faint);}
+.summary-card .value{font-family:'Manrope',serif;font-size:30px;font-weight:600;color:var(--text);margin-top:6px;}
+
+.filter-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+
+.kosong{text-align:center;color:var(--text-faint);padding:34px 10px;font-style:italic;}
+
+/* ============================================================
+   HISTORY / MOVEMENT TIMELINE CARDS
+   ============================================================ */
+.history-list{display:flex;flex-direction:column;gap:14px;}
+.history-card{
+  background:var(--bg-elev-2);border:1px solid var(--panel-border);border-radius:18px;
+  padding:18px 20px;transition:.2s;
+}
+.history-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);}
+.history-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.history-date{font-size:11px;font-weight:700;color:var(--text-faint);}
+.history-card h3{font-size:15.5px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.history-meta{font-size:12px;color:var(--text-dim);margin-bottom:16px;}
+.history-meta b{color:var(--text);}
+
+.mv-timeline{display:flex;align-items:flex-start;gap:0;}
+.mv-step{display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0;}
+.mv-dot{
+  width:16px;height:16px;border-radius:50%;background:var(--panel-border);
+  border:3px solid var(--bg-elev-2);box-shadow:0 0 0 2px var(--panel-border);
+  transition:.25s;
+}
+.mv-dot.done{background:var(--gold-mid);box-shadow:0 0 0 2px var(--gold-mid);}
+.mv-dot.current{background:var(--gold-mid);box-shadow:0 0 0 4px rgba(240,186,61,.28);width:18px;height:18px;}
+.mv-label{font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:var(--text-faint);white-space:nowrap;}
+.mv-label.active{color:var(--gold-mid);}
+.mv-line{flex:1;height:3px;background:var(--panel-border);border-radius:99px;margin-top:6px;min-width:24px;transition:.25s;}
+.mv-line.done{background:var(--gold-mid);}
+
+@media(max-width:900px){
+  .summary-grid{grid-template-columns:repeat(2,1fr);}
+  .filter-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:760px){
+  .sidebar{width:100%;position:relative;height:auto;padding:16px;}
+  .app{flex-direction:column;}
+  .main{margin-left:0;width:100%;padding:18px;}
+  .summary-grid{grid-template-columns:1fr 1fr;}
+  .filter-grid{grid-template-columns:1fr;}
+  .mv-label{font-size:9px;}
+}
+</style>
+</head>
+
+<body>
+<script>
+(function () {
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function applyTheme(mode) {
+    document.body.setAttribute("data-theme", mode);
+    const label = document.getElementById("themeToggleLabel");
+    if (label) label.textContent = mode === "dark" ? "Mod Gelap" : "Mod Terang";
+    safeSet("pkpj_theme", mode);
+  }
+  window.toggleTheme = function () {
+    const cur = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(cur);
+  };
+  document.addEventListener("DOMContentLoaded", function () {
+    applyTheme(safeGet("pkpj_theme") || "dark");
+  });
+})();
+</script>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">PKPJ</div>
+      <div>
+        <h2>PKPJ Sistem</h2>
+        <p>Pengurusan Stok</p>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a href="index.html">Borang Permohonan</a>
+      <a href="pesanan.html">Pesanan Kerajaan</a>
+      <a href="sebutharga.html">Perincian Bekalan</a>
+      <a href="sejarah_pergerakan.html" class="active">Sejarah Pergerakan</a>
+      <a href="pegawai_stor.html">Pegawai Stor</a>
+      <a href="ringkasan_aset.html">Ringkasan Aset</a>
+      <a href="kelulusan_pegawai.html">Kelulusan Pegawai</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">
+        <span id="themeToggleLabel">Mod Gelap</span>
+        <span class="knob"></span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="hero">
+      <h1>Sejarah Pergerakan</h1>
+      <p>Jejak kedudukan setiap rekod Pesanan Kerajaan dan Sebutharga merentasi peringkat Draf → Kemaskini → Selesai.</p>
+    </section>
+
+    <div class="toolbar">
+      <button class="btn-primary" onclick="loadSemua()">Refresh Data</button>
+      <button class="btn-gray" onclick="resetFilter()">Reset Filter</button>
+    </div>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="label">Jumlah Rekod</div>
+        <div class="value" id="countTotal">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Draf</div>
+        <div class="value" id="countDraf">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Kemaskini</div>
+        <div class="value" id="countKemaskini">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Selesai</div>
+        <div class="value" id="countSelesai">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Jejak Pergerakan Rekod</h2>
+      <p class="card-sub">Setiap kad menunjukkan kedudukan semasa rekod dalam aliran kerja.</p>
+
+      <div class="filter-grid">
+        <input id="searchInput" type="text" placeholder="Cari no dokumen / pihak..." oninput="applyFilter()">
+
+        <select id="sourceFilter" onchange="applyFilter()">
+          <option value="">Semua Modul</option>
+          <option value="Pesanan Kerajaan">Pesanan Kerajaan</option>
+          <option value="Sebutharga">Sebutharga</option>
+        </select>
+
+        <select id="stageFilter" onchange="applyFilter()">
+          <option value="">Semua Tahap</option>
+          <option value="DRAF">Draf</option>
+          <option value="KEMASKINI">Kemaskini</option>
+          <option value="SELESAI">Selesai</option>
+        </select>
+      </div>
+
+      <div class="history-list" id="historyList">
+        <div class="kosong">Memuatkan data...</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script type="module" src="./firebase-init.js"></script>
+<script>
+  let allRecords = [];
+  let filteredRecords = [];
+
+  document.addEventListener("DOMContentLoaded", function () {
+    loadSemua();
+  });
+
+  async function fetchList(collectionName) {
+    const snap = await getDocs(collection(db, collectionName));
+    return snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+  }
+
+  function normalizeTahap(status) {
+    const s = String(status || "").toUpperCase().trim();
+    if (["SELESAI", "DITERIMA", "DILULUSKAN", "LULUS", "APPROVED", "COMPLETE", "COMPLETED"].includes(s)) {
+      return "SELESAI";
+    }
+    if (["KEMASKINI", "DIKEMASKINI", "DIHANTAR", "DALAM PROSES", "PROSES", "PROCESSING", "DITOLAK"].includes(s)) {
+      return "KEMASKINI";
+    }
+    return "DRAF";
+  }
+
+  function loadSemua() {
+    const list = document.getElementById("historyList");
+    list.innerHTML = '<div class="kosong">Memuatkan data...</div>';
+
+    Promise.all([fetchList("pesanan"), fetchList("sebutharga")])
+      .then(function (results) {
+        const pesanan = results[0];
+        const sebutharga = results[1];
+
+        allRecords = [];
+
+        pesanan.forEach(function (d) {
+          allRecords.push({
+            source: "Pesanan Kerajaan",
+            ref: d.no_dokumen || d.id || "-",
+            pihak: d.pembekal || d.penyedia || "-",
+            tarikh: d.tarikh_dokumen || d.created_at || "",
+            amaun: d.jumlah_keseluruhan || "0.00",
+            tahap: normalizeTahap(d.status)
+          });
+        });
+
+        sebutharga.forEach(function (d) {
+          allRecords.push({
+            source: "Sebutharga",
+            ref: d.no_sebutharga || d.id || "-",
+            pihak: d.prepared_by || "-",
+            tarikh: d.tarikh || "",
+            amaun: d.grand_total || "0.00",
+            tahap: normalizeTahap(d.status)
+          });
+        });
+
+        applyFilter();
+      })
+      .catch(function (err) {
+        list.innerHTML = '<div class="kosong">Gagal load: ' + escapeHtml(err.message) + '</div>';
+      });
+  }
+
+  function applyFilter() {
+    const search = String(document.getElementById("searchInput").value || "").toLowerCase().trim();
+    const source = document.getElementById("sourceFilter").value;
+    const stage = document.getElementById("stageFilter").value;
+
+    filteredRecords = allRecords.filter(function (row) {
+      const matchSearch = !search ||
+        String(row.ref || "").toLowerCase().includes(search) ||
+        String(row.pihak || "").toLowerCase().includes(search);
+      const matchSource = !source || row.source === source;
+      const matchStage = !stage || row.tahap === stage;
+      return matchSearch && matchSource && matchStage;
+    });
+
+    renderHistory(filteredRecords);
+    updateSummary(filteredRecords);
+  }
+
+  function resetFilter() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("sourceFilter").value = "";
+    document.getElementById("stageFilter").value = "";
+    applyFilter();
+  }
+
+  const STAGE_ORDER = ["DRAF", "KEMASKINI", "SELESAI"];
+  const STAGE_LABEL = { DRAF: "Draf", KEMASKINI: "Kemaskini", SELESAI: "Selesai" };
+
+  function renderTimeline(tahap) {
+    const currentIdx = STAGE_ORDER.indexOf(tahap);
+
+    return '<div class="mv-timeline">' + STAGE_ORDER.map(function (stage, idx) {
+      const isDone = idx < currentIdx;
+      const isCurrent = idx === currentIdx;
+      const dotClass = isCurrent ? "mv-dot current" : (isDone ? "mv-dot done" : "mv-dot");
+      const labelClass = (isDone || isCurrent) ? "mv-label active" : "mv-label";
+
+      let html = '<div class="mv-step"><span class="' + dotClass + '"></span><span class="' + labelClass + '">' + STAGE_LABEL[stage] + '</span></div>';
+
+      if (idx < STAGE_ORDER.length - 1) {
+        const lineClass = idx < currentIdx ? "mv-line done" : "mv-line";
+        html += '<span class="' + lineClass + '"></span>';
+      }
+
+      return html;
+    }).join("") + '</div>';
+  }
+
+  function renderHistory(data) {
+    const list = document.getElementById("historyList");
+
+    if (!data.length) {
+      list.innerHTML = '<div class="kosong">Tiada rekod dijumpai.</div>';
+      return;
+    }
+
+    list.innerHTML = data.map(function (row) {
+      return `
+        <div class="history-card">
+          <div class="history-top">
+            <span class="badge badge-source">${escapeHtml(row.source)}</span>
+            <span class="history-date">${formatDate(row.tarikh)}</span>
+          </div>
+          <h3>${escapeHtml(row.ref)}</h3>
+          <p class="history-meta"><b>${escapeHtml(shortText(row.pihak, 60))}</b> · RM ${escapeHtml(formatMoney(row.amaun))}</p>
+          ${renderTimeline(row.tahap)}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function updateSummary(data) {
+    const total = data.length;
+    const draf = data.filter(function (x) { return x.tahap === "DRAF"; }).length;
+    const kemaskini = data.filter(function (x) { return x.tahap === "KEMASKINI"; }).length;
+    const selesai = data.filter(function (x) { return x.tahap === "SELESAI"; }).length;
+
+    document.getElementById("countTotal").innerText = total;
+    document.getElementById("countDraf").innerText = draf;
+    document.getElementById("countKemaskini").innerText = kemaskini;
+    document.getElementById("countSelesai").innerText = selesai;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>'"]/g, function (char) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#039;", '"': "&quot;" }[char];
+    });
+  }
+
+  function shortText(value, max) {
+    const text = String(value || "");
+    return text.length <= max ? text : text.slice(0, max) + "...";
+  }
+
+  function formatDate(value) {
+    if (!value) return "-";
+    try {
+      const d = new Date(value);
+      if (isNaN(d.getTime())) return escapeHtml(value);
+      return d.toLocaleDateString("ms-MY");
+    } catch (err) {
+      return escapeHtml(value);
+    }
+  }
+
+  function formatMoney(value) {
+    const n = Number(String(value || "0").replace(/[^0-9.-]/g, ""));
+    if (isNaN(n)) return "0.00";
+    return n.toFixed(2);
+  }
+</script>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
